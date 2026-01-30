@@ -1,0 +1,25 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-east-1 |
+        docker login --username AWS --password-stdin $ECR_URI
+
+  build:
+    commands:
+      - echo Build started on `date`
+      - docker build -t php-app .
+      - docker tag php-app:latest $ECR_URI:latest
+
+  post_build:
+    commands:
+      - echo Pushing Docker image...
+      - docker push $ECR_URI:latest
+      - echo Creating imagedefinitions.json
+      - printf '[{"name":"php-app","imageUri":"%s"}]' $ECR_URI:latest > imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json
