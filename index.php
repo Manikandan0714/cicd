@@ -86,6 +86,7 @@
         <div class="timestamp">
             Generated at: <?php echo date('Y-m-d H:i:s'); ?> UTC
         </div>
+        <p>&copy; 2024 Your Company. All rights reserved from Manikandan.</p>
     </div>
 </body>
 </html>
